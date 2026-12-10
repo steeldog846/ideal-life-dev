@@ -37,6 +37,14 @@ Create a Vercel project from this repository with **Root Directory = `fitlens`**
 | `FITLENS_HOURLY_LIMIT` | no | Analyses per IP per hour (default 60) |
 | `FITLENS_MODEL` | no | Claude model (default `claude-opus-5-5`) |
 
+## Launch checklist
+
+- [ ] Deploy with `ANTHROPIC_API_KEY` and analyze 10–20 real meal photos (accuracy, speed, no errors).
+- [ ] Set `FITLENS_ACCESS_CODE` unless you're ready to pay for anyone's usage (the per-IP limit is per server instance, so it's weak protection on Vercel). Also set a monthly spend limit in the Anthropic Console.
+- [ ] Try the camera on a real iPhone and a real Android phone.
+- [ ] Read `public/privacy.html` and adjust it to your situation (your name or contact, your country's rules).
+- [ ] For a public launch: consider accounts with cloud sync, because data lives only in the browser.
+
 ## How it's built
 
 - `public/`: a no-build vanilla JS app (`app.js`), with the nutrition math in `nutrition.js` (shared with the tests).

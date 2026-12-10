@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · FitLens</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body style="padding-bottom:24px">
+  <main class="stack">
+    <p><a href="/">← Back to FitLens</a></p>
+    <h1>Privacy</h1>
+    <p class="muted small">Last updated: December 2026</p>
+
+    <div class="card stack">
+      <h2>The short version</h2>
+      <p>Your food log, weight history and profile are stored only in your own browser on your own device. We have no accounts and no database, and we cannot see your data.</p>
+    </div>
+
+    <div class="card stack">
+      <h2>What leaves your device</h2>
+      <p>Only when you ask for an AI estimate, the photo or text description of that meal is sent to our server, which forwards it to Anthropic's Claude API to identify the food and estimate calories. The answer is sent back to you.</p>
+      <ul>
+        <li>Our server does not save your photos, descriptions or results.</li>
+        <li>Anthropic processes the request under its <a href="https://www.anthropic.com/legal/commercial-terms" rel="noopener">commercial terms</a> and does not use API data to train its models by default. Anthropic may keep request data for a limited period for safety and abuse monitoring.</li>
+        <li>Your profile (age, height, weight, goals) is never sent. Calorie targets are calculated on your device.</li>
+        <li>Our hosting provider keeps standard technical logs (such as IP address and request time) for security and to limit misuse.</li>
+      </ul>
+      <p>Photos can contain more than food (faces, places, documents). Please only photograph your meal.</p>
+    </div>
+
+    <div class="card stack">
+      <h2>Storage on your device</h2>
+      <p>FitLens uses your browser's local storage and an offline cache. There are no cookies, ads or analytics trackers.</p>
+      <p>Because data lives only in your browser, clearing browser data, using private browsing, or (on iPhone) not opening the site for a while can erase it. Add FitLens to your Home Screen and use <b>Me → Export</b> to keep a backup.</p>
+    </div>
+
+    <div class="card stack">
+      <h2>Your control</h2>
+      <p>You can export or delete everything at any time under <b>Me → Your data</b>. Deleting removes it from this device; there is no copy elsewhere.</p>
+    </div>
+
+    <div class="card stack">
+      <h2>Health disclaimer</h2>
+      <p>FitLens gives estimates for general wellness tracking. AI calorie estimates can be off by 20% or more. FitLens is not a medical device and is not medical or nutritional advice. If you are pregnant, under 18, have diabetes, an eating disorder or another health condition, talk to a doctor or registered dietitian before changing your diet.</p>
+    </div>
+  </main>
+</body>
+</html>

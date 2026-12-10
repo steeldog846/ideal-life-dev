@@ -1,6 +1,6 @@
 // Offline support: network first, falling back to the last cached copy of the app shell.
-const CACHE = 'fitlens-v1';
-const SHELL = ['/', '/index.html', '/styles.css', '/app.js', '/nutrition.js', '/icon.svg', '/manifest.webmanifest'];
+const CACHE = 'fitlens-v2';
+const SHELL = ['/', '/index.html', '/styles.css', '/app.js', '/nutrition.js', '/icon.svg', '/manifest.webmanifest', '/icon-192.png', '/privacy.html'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

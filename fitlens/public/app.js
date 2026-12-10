@@ -241,8 +241,21 @@ function todayView() {
       ${macroBar('Carbs', tot.carbs, t.carbs, 'var(--carbs)')}
       ${macroBar('Fat', tot.fat, t.fat, 'var(--fat)')}
     </div>
+    ${installPrompt()}
     ${weighInPrompt()}
     ${meals}`;
+}
+// iPhone Safari may erase a website's storage after 7 days without a visit,
+// unless the site is added to the Home Screen. Ask iPhone users to do that.
+const isIos = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isInstalled = () => navigator.standalone === true || window.matchMedia?.('(display-mode: standalone)').matches;
+function installPrompt() {
+  if (!isIos() || isInstalled() || state.settings.installDismissed) return '';
+  return `<div class="card note-box" style="border:0">
+    <div class="row between"><b>📲 Keep your data safe</b><button class="icon-btn" data-act="dismiss-install" aria-label="Dismiss">✕</button></div>
+    <p class="small" style="margin:6px 0 0">iPhone can erase website data after a week without a visit. Add FitLens to your Home Screen to keep your log:
+    tap <b>Share</b> <span aria-hidden="true">⎋</span> then <b>Add to Home Screen</b>.</p>
+  </div>`;
 }
 function weighInPrompt() {
   if (viewDate !== localDate() || state.weights.some((w) => w.date === viewDate)) return '';
@@ -657,7 +670,7 @@ function profileForm(onboarding) {
       <div id="target-preview"></div>
       <button class="btn primary block" type="submit">${onboarding ? 'Start tracking' : 'Save profile'}</button>
     </form>
-    ${!onboarding ? settingsCards() : '<p class="muted small center">Your data stays on this device.</p>'}`;
+    ${!onboarding ? settingsCards() : '<p class="muted small center">Your data stays on this device. By continuing you accept the <a href="/privacy.html">privacy notice &amp; health disclaimer</a>.</p>'}`;
 }
 function settingsCards() {
   return `
@@ -668,7 +681,7 @@ function settingsCards() {
       <div class="grid2"><button class="btn" data-act="export">⬇ Export</button><button class="btn" data-act="import">⬆ Import</button></div>
       <button class="btn danger block" data-act="reset" style="margin-top:10px">Delete all data</button>
     </div>
-    <p class="muted small center">AI estimates can be off by 20% or more. FitLens isn’t medical advice; talk to a doctor before big diet changes.</p>`;
+    <p class="muted small center">AI estimates can be off by 20% or more. FitLens isn’t medical advice; talk to a doctor before big diet changes.<br><a href="/privacy.html">Privacy &amp; disclaimer</a></p>`;
 }
 function readProfileForm() {
   const f = $('#profile-form');
@@ -843,6 +856,10 @@ document.addEventListener('click', async (ev) => {
       toast('Deleted');
       return go('today');
     case 'save-weight': return saveWeight();
+    case 'dismiss-install':
+      state.settings.installDismissed = true;
+      save();
+      return render();
     case 'save-code':
       state.settings.accessCode = $('#access-code').value.trim();
       save();
@@ -898,5 +915,7 @@ fetch('/api/health').then((r) => r.json()).then((h) => {
   if (tab === 'add' || tab === 'me') render();
 }).catch(() => {});
 
+// Ask the browser not to evict our storage under pressure (Chrome/Android/Firefox honor this).
+navigator.storage?.persist?.().catch(() => {});
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 render();
