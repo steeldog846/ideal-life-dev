@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FitLens · Calorie &amp; Weight Tracker</title>
+  <meta name="description" content="Track calories and weight. Snap a photo of your meal and AI estimates the calories and macros.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="/icon.svg" alt="" width="28" height="28"> FitLens</div>
+    <div id="topbar-extra"></div>
+  </header>
+
+  <main id="view" aria-live="polite"></main>
+
+  <nav class="tabbar" id="tabbar" hidden>
+    <button data-tab="today" class="active"><span class="ico">◎</span>Today</button>
+    <button data-tab="progress"><span class="ico">↗</span>Progress</button>
+    <button data-tab="add" class="add-tab" aria-label="Log food"><span class="plus">＋</span></button>
+    <button data-tab="weight"><span class="ico">⚖</span>Weight</button>
+    <button data-tab="me"><span class="ico">☺</span>Me</button>
+  </nav>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <input type="file" id="camera-input" accept="image/*" capture="environment" hidden>
+  <input type="file" id="gallery-input" accept="image/*" hidden>
+  <input type="file" id="import-input" accept="application/json" hidden>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

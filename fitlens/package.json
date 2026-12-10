@@ -1,0 +1,19 @@
+{
+  "name": "fitlens",
+  "version": "0.1.0",
+  "description": "Weight and calorie tracker with AI food recognition from photos.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0"
+  },
+  "license": "Apache-2.0"
+}
